@@ -13,7 +13,7 @@ import {
 import { brand } from "@/config/brand";
 import { analyse, STAGES } from "@/lib/coach";
 import { examples } from "@/lib/examples";
-import { LANGS, LANG_NAMES, parseSop } from "@/lib/schema";
+import { parseSop } from "@/lib/schema";
 import { useSop } from "@/lib/store";
 import { Coach } from "./Coach";
 import { Basics } from "./stages/Basics";
@@ -79,22 +79,6 @@ function Shell({ embedded }: { embedded: boolean }) {
             <div className="text-lg font-bold leading-tight text-slate-900">{t("app.name")}</div>
           </div>
 
-          <div role="group" aria-label={t("common.language")} className="flex rounded-lg border border-slate-300 p-0.5">
-            {LANGS.map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => update((d) => void (d.meta.language = l))}
-                className={cx(
-                  "rounded-md px-2.5 py-1 text-sm font-semibold transition",
-                  sop.meta.language === l ? "bg-brand-700 text-white" : "text-slate-600 hover:bg-slate-100",
-                )}
-              >
-                {LANG_NAMES[l]}
-              </button>
-            ))}
-          </div>
-
           <div className="relative">
             <Btn onClick={() => setExampleOpen((o) => !o)}>
               <Sparkles size={15} /> {t("common.example")}
@@ -112,7 +96,6 @@ function Shell({ embedded }: { embedded: boolean }) {
                         message: t("common.exampleConfirm"),
                         onOk: () => {
                           const s = ex.make();
-                          s.meta.language = sop.meta.language;
                           replace(s);
                           go(4);
                         },

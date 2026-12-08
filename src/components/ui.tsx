@@ -4,10 +4,10 @@ import { Plus, Trash2, ChevronUp, ChevronDown } from "lucide-react";
 import { useSop } from "@/lib/store";
 import { makeT, type TFn } from "@/lib/i18n";
 
-export const useT = (): TFn => {
-  const lang = useSop((s) => s.sop.meta.language);
-  return makeT(lang);
-};
+// The builder UI is always English. The chosen language (sop.meta.language)
+// applies to the generated PDF only and is picked on the Preview stage.
+const uiT = makeT("en");
+export const useT = (): TFn => uiT;
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 

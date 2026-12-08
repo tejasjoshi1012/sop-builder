@@ -192,6 +192,7 @@ export const hi: Dict = {
   "pv.title": "अपने SOP का पूर्वावलोकन",
   "pv.hint": "नीचे PDF देखें, ज़रूरत हो तो पिछले चरणों में सुधारें, फिर डाउनलोड करें।",
   "pv.download": "PDF डाउनलोड करें",
+  "pv.pdfLanguage": "PDF भाषा",
   "pv.generating": "आपका PDF तैयार हो रहा है…",
   "pv.refresh": "पूर्वावलोकन ताज़ा करें",
   "pv.open": "नए टैब में खोलें",

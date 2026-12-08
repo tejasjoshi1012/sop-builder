@@ -195,6 +195,7 @@ export const en = {
   "pv.title": "Preview your SOP",
   "pv.hint": "Check the PDF below, fix anything in the earlier stages, then download.",
   "pv.download": "Download PDF",
+  "pv.pdfLanguage": "PDF language",
   "pv.generating": "Preparing your PDF…",
   "pv.refresh": "Refresh preview",
   "pv.open": "Open in new tab",

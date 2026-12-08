@@ -192,6 +192,7 @@ export const gu: Dict = {
   "pv.title": "તમારી SOP નું પૂર્વદર્શન",
   "pv.hint": "નીચે PDF જુઓ, જરૂર હોય તો અગાઉના તબક્કામાં સુધારો, પછી ડાઉનલોડ કરો.",
   "pv.download": "PDF ડાઉનલોડ કરો",
+  "pv.pdfLanguage": "PDF ભાષા",
   "pv.generating": "તમારી PDF તૈયાર થઈ રહી છે…",
   "pv.refresh": "પૂર્વદર્શન તાજું કરો",
   "pv.open": "નવા ટૅબમાં ખોલો",

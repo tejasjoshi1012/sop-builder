@@ -6,7 +6,8 @@ import { useSop } from "@/lib/store";
 import { saveBlob } from "@/lib/download";
 import { Coach } from "../Coach";
 import { PdfPages } from "../PdfPages";
-import { Btn, StageTitle, useT } from "../ui";
+import { LANGS, LANG_NAMES } from "@/lib/schema";
+import { Btn, StageTitle, cx, useT } from "../ui";
 
 const safeName = (s: string) =>
   s
@@ -43,19 +44,44 @@ export function Preview() {
     }
   }, []);
 
+  const pdfLang = sop.meta.language;
+  const update = useSop((s) => s.update);
+
   useEffect(() => {
     build();
-    return () => {
+  }, [build, pdfLang]);
+
+  useEffect(
+    () => () => {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    };
-  }, [build]);
+    },
+    [],
+  );
 
   const fileName = `${safeName([sop.meta.docNo, sop.meta.title].filter(Boolean).join(" "))}.pdf`;
 
   return (
     <>
       <StageTitle title={t("pv.title")} desc={t("pv.hint")} />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold text-slate-700">{t("pv.pdfLanguage")}</span>
+          <div role="group" aria-label={t("pv.pdfLanguage")} className="flex rounded-lg border border-slate-300 p-0.5">
+            {LANGS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => update((d) => void (d.meta.language = l))}
+                className={cx(
+                  "rounded-md px-2.5 py-1 text-sm font-semibold transition",
+                  pdfLang === l ? "bg-brand-700 text-white" : "text-slate-600 hover:bg-slate-100",
+                )}
+              >
+                {LANG_NAMES[l]}
+              </button>
+            ))}
+          </div>
+        </div>
         <Btn variant="primary" disabled={!url} onClick={() => blobRef.current && saveBlob(blobRef.current, fileName)}>
           <Download size={16} /> {t("pv.download")}
         </Btn>
